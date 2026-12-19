@@ -12,6 +12,8 @@ spec:
       name: online-boutique
     sources:
       direct: true
+
+  # Uses inline config instead of referencing re-usable PromotionTask resources with tasks:
   promotionTemplate:
     spec:
       steps:
