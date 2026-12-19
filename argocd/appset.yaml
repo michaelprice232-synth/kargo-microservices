@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: kargo-microservices
+  namespace: argocd
+spec:
+  generators:
+  - git:
+      repoURL: https://github.com/michaelprice232-synth/kargo-microservices.git
+      revision: HEAD
+      directories:
+      - path: env/*
+  template:
+    metadata:
+      name: kargo-microservices-{{path.basename}}
+      annotations:
+        kargo.akuity.io/authorized-stage: kargo-microservices:{{path.basename}}
+    spec:
+      destination:
+        namespace: online-boutique-{{path.basename}}
+        name: in-cluster
+      project: default
+      syncPolicy:
+        syncOptions:
+        - CreateNamespace=true
+      source:
+        path: "./env/{{path.basename}}"
+        repoURL: https://github.com/michaelprice232-synth/kargo-microservices.git

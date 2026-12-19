@@ -12,56 +12,14 @@ spec:
       name: online-boutique
     sources:
       direct: true
-
-  # Uses inline config instead of referencing re-usable PromotionTask resources with tasks:
   promotionTemplate:
     spec:
       steps:
-      - uses: git-clone
-        config:
-          repoURL: https://github.com/michaelprice232-synth/kargo-microservices.git
-          checkout:
-          - branch: main
-            path: ./src  
-
-      - uses: kustomize-set-image
-        as: update-image
-        config:
-          path: ./src/env/dev
-          images:
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice").Tag }}
-
-      - uses: git-commit
-        as: commit
-        config:
-          path: ./src
-          message: ${{ outputs['update-image'].commitMessage }}
-
-      - uses: git-push
-        config:
-          path: ./src
-
+      - task:
+          name: promote-env-images
+        vars:
+        - name: env
+          value: dev
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
@@ -81,47 +39,8 @@ spec:
   promotionTemplate:
     spec:
       steps:
-      - uses: git-clone
-        config:
-          repoURL: https://github.com/michaelprice232-synth/kargo-microservices.git
-          checkout:
-          - branch: main
-            path: ./src
-
-      - uses: kustomize-set-image
-        as: update-image
-        config:
-          path: ./src/env/prod
-          images:
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice").Tag }}
-          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
-            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice").Tag }}
-
-      - uses: git-commit
-        as: commit
-        config:
-          path: ./src
-          message: ${{ outputs['update-image'].commitMessage }}
-
-      - uses: git-push
-        config:
-          path: ./src
+      - task:
+          name: promote-env-images
+        vars:
+        - name: env
+          value: prod

@@ -3,6 +3,18 @@ kind: Kustomization
 namespace: online-boutique-dev
 resources:
 - ../../kustomize
+patches:
+# Exposed via extraPortMappings on the kind cluster (see 0-install-latest.sh); must be unique per env
+- target:
+    kind: Service
+    name: frontend-external
+  patch: |-
+    - op: replace
+      path: /spec/type
+      value: NodePort
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 32080
 images:
 - name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
   newTag: v0.10.7

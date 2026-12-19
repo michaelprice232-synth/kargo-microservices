@@ -127,12 +127,11 @@ metadata:
   labels:
     app: frontend
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: frontend
   ports:
   - name: http
-    nodePort: 32080 # Exposed via extraPortMappings on the kind cluster
     port: 80
     targetPort: 8080
 ---

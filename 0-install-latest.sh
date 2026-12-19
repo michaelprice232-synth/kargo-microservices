@@ -30,8 +30,11 @@ nodes:
   - containerPort: 31082 # External webhooks server
     hostPort: 31082
     listenAddress: "127.0.0.1"
-  - containerPort: 32080 # webapp application instance
+  - containerPort: 32080 # webapp dev instance
     hostPort: 32080
+    listenAddress: "127.0.0.1"
+  - containerPort: 32081 # webapp prod instance
+    hostPort: 32081
     listenAddress: "127.0.0.1"
 EOF
 
