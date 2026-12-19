@@ -30,23 +30,33 @@ spec:
           path: ./src/env/dev
           images:
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice").Tag }}
 
       - uses: git-commit
         as: commit
         config:
           path: ./src
-          messageFromSteps:
-          - update-image
+          message: ${{ outputs['update-image'].commitMessage }}
 
       - uses: git-push
         config:
@@ -84,16 +94,27 @@ spec:
           path: ./src/env/prod
           images:
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice").Tag }}
           - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
+            tag: ${{ imageFrom("us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice").Tag }}
 
       - uses: git-commit
         as: commit
