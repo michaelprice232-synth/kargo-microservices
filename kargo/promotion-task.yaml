@@ -48,7 +48,7 @@ spec:
     as: commit
     config:
       path: ./src
-      message: ${{ outputs['update-image'].commitMessage }}
+      message: ${{ task.outputs['update-image'].commitMessage }}
 
   - uses: git-push
     config:
