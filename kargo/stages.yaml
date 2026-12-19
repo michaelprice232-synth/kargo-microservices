@@ -17,7 +17,7 @@ spec:
       steps:
       - uses: git-clone
         config:
-          repoURL: https://github.com/jessesuen/kargo-microservices.git
+          repoURL: https://github.com/michaelprice232-synth/kargo-microservices.git
           checkout:
           - branch: main
             path: ./src  
@@ -27,18 +27,17 @@ spec:
         config:
           path: ./src/env/dev
           images:
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/adservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/emailservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/loadgenerator
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/paymentservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/productcatalogservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/recommendationservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/shippingservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/shoppingassistantservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
 
       - uses: git-commit
         as: commit
@@ -72,7 +71,7 @@ spec:
       steps:
       - uses: git-clone
         config:
-          repoURL: https://github.com/jessesuen/kargo-microservices.git
+          repoURL: https://github.com/michaelprice232-synth/kargo-microservices.git
           checkout:
           - branch: main
             path: ./src
@@ -82,18 +81,17 @@ spec:
         config:
           path: ./src/env/prod
           images:
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/adservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/emailservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/loadgenerator
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/paymentservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/productcatalogservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/recommendationservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/shippingservice
-          - image: us-central1-docker.pkg.dev/google-samples/microservices-demo/shoppingassistantservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
+          - image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
 
       - uses: git-commit
         as: commit
